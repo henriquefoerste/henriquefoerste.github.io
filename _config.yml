@@ -1,0 +1,34 @@
+title: Henrique Foerste
+description: Personal website of Henrique Foerste — AI Researcher and Data Scientist.
+url: "https://henriquefoerste.github.io"
+baseurl: ""
+
+author:
+  name: Henrique Foerste
+  title: "AI Researcher & Data Scientist"
+  affiliation: "Recod.ai · Unicamp, Campinas, Brazil"
+  email: foerstehenrique@gmail.com
+  github: henriquefoerste
+  linkedin: "https://linkedin.com/in/henrique-theodor-schutz-foerste-a07566155"
+  scholar: ""
+  cv: /assets/henriquefoerste_cv.pdf
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+markdown: kramdown
+highlighter: rouge
+permalink: pretty
+timezone: America/Sao_Paulo
+
+include:
+  - _pages
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
+  - .bundle/
+  - README.md

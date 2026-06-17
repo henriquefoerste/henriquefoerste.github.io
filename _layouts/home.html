@@ -1,0 +1,54 @@
+---
+layout: default
+---
+
+<div class="page-wrapper">
+
+  <section class="profile-section">
+    <div class="profile-photo">
+      <img src="{{ '/assets/images/avatar.jpg' | relative_url }}" alt="{{ site.author.name }}">
+    </div>
+    <div class="profile-text">
+      <h1 class="profile-name">{{ site.author.name }}</h1>
+      <p class="profile-role">{{ site.author.title }}</p>
+      <p class="profile-affil">{{ site.author.affiliation }}</p>
+
+      <div class="social-links">
+        {% if site.author.email %}
+          <a href="mailto:{{ site.author.email }}" title="Email"><i class="fas fa-envelope"></i></a>
+        {% endif %}
+        {% if site.author.github %}
+          <a href="https://github.com/{{ site.author.github }}" title="GitHub" target="_blank" rel="noopener"><i class="fab fa-github"></i></a>
+        {% endif %}
+        {% if site.author.linkedin != "" %}
+          <a href="{{ site.author.linkedin }}" title="LinkedIn" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i></a>
+        {% endif %}
+        {% if site.author.scholar != "" %}
+          <a href="{{ site.author.scholar }}" title="Google Scholar" target="_blank" rel="noopener"><i class="fas fa-graduation-cap"></i></a>
+        {% endif %}
+        {% if site.author.cv %}
+          <a href="{{ site.author.cv | relative_url }}" title="CV / Résumé" target="_blank" rel="noopener"><i class="fas fa-file-alt"></i></a>
+        {% endif %}
+      </div>
+
+      <div class="bio">{{ content }}</div>
+    </div>
+  </section>
+
+  {% if site.data.news %}
+  <section class="news-section">
+    <h2 class="section-heading">News</h2>
+    <table class="news-table">
+      <tbody>
+        {% for item in site.data.news %}
+        <tr>
+          <td class="news-date">{{ item.date }}</td>
+          <td>{{ item.content }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+  {% endif %}
+
+</div>

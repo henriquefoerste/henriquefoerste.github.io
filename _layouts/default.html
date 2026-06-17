@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d0d0d">
+  <title>{% if page.title and page.title != "Home" %}{{ page.title }} · {% endif %}{{ site.author.name }}</title>
+  {% if page.description %}<meta name="description" content="{{ page.description }}">
+  {% elsif site.description %}<meta name="description" content="{{ site.description }}">{% endif %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&family=Roboto+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  {% feed_meta %}
+  {% seo %}
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="{{ '/' | relative_url }}" class="site-title">{{ site.author.name }}</a>
+      <ul class="nav-links">
+        <li><a href="{{ '/' | relative_url }}"{% if page.url == "/" %} class="active"{% endif %}>about</a></li>
+        <li><a href="{{ '/cv/' | relative_url }}"{% if page.url contains "/cv" %} class="active"{% endif %}>curriculum vitae</a></li>
+        <li><a href="{{ '/publications/' | relative_url }}"{% if page.url contains "/publications" %} class="active"{% endif %}>publications</a></li>
+        <li><a href="{{ '/projects/' | relative_url }}"{% if page.url contains "/projects" %} class="active"{% endif %}>projects</a></li>
+      </ul>
+      <button class="nav-menu-btn" aria-label="Toggle menu" onclick="this.parentElement.parentElement.querySelector('.nav-links').classList.toggle('open')">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <main>{{ content }}</main>
+
+  <footer class="site-footer">
+    <p>
+      &copy; {{ 'now' | date: '%Y' }} {{ site.author.name }}
+      &nbsp;&middot;&nbsp;
+      Powered by <a href="https://jekyllrb.com" target="_blank" rel="noopener">Jekyll</a>
+    </p>
+  </footer>
+
+</body>
+</html>
